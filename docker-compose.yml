@@ -82,6 +82,20 @@ services:
     networks:
       - core-network
 
+arcane:
+    image: ghcr.io/getarcaneapp/manager:latest
+    container_name: arcane
+    ports:
+      - "3552:3552"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/arcane:/app/data
+      - /opt/docker:/opt/docker
+    environment:
+      - ARCANE_ENCRYPTION_KEY=j6zvC14f3ozxPIDni3DJ93PWC7Of1W1i
+    cgroup: host
+    restart: unless-stopped
+
 networks:
   core-network:
     name: core-network
