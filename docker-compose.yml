@@ -95,6 +95,8 @@ services:
         - ARCANE_ENCRYPTION_KEY=j6zvC14f3ozxPIDni3DJ93PWC7Of1W1i
       cgroup: host
       restart: unless-stopped
+      networks:
+        - core-network
 
 networks:
   core-network:
