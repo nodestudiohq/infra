@@ -95,7 +95,6 @@ services:
       #   - ARCANE_ENCRYPTION_KEY=j6zvC14f3ozxPIDni3DJ93PWC7Of1W1i
       # cgroup: host
       # restart: unless-stopped
-      arcane-agent:
       image: ghcr.io/getarcaneapp/agent:latest
       container_name: arcane-agent
       restart: unless-stopped
