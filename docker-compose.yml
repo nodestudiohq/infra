@@ -83,18 +83,30 @@ services:
       - core-network
 
   arcane:
-      image: ghcr.io/getarcaneapp/manager:latest
-      container_name: arcane
-      ports:
-        - "3552:3552"
+      # image: ghcr.io/getarcaneapp/manager:latest
+      # container_name: arcane
+      # ports:
+      #   - "3552:3552"
+      # volumes:
+      #   - /var/run/docker.sock:/var/run/docker.sock
+      #   - ./data/arcane:/app/data
+      #   - /opt/docker:/opt/docker
+      # environment:
+      #   - ARCANE_ENCRYPTION_KEY=j6zvC14f3ozxPIDni3DJ93PWC7Of1W1i
+      # cgroup: host
+      # restart: unless-stopped
+      arcane-agent:
+      image: ghcr.io/getarcaneapp/agent:latest
+      container_name: arcane-agent
+      restart: unless-stopped
+      environment:
+        - ARCANE_AGENT=true
+        - ARCANE_AGENT_TRANSPORT=auto
+        - ARCANE_AGENT_TOKEN=arc_etkn_26dfccdde92fcf73703917ec44734ed88435869faa296725b7b26b56deb0b5f6
+        - ARCANE_MANAGER_API_URL=http://192.168.0.100:3552
       volumes:
         - /var/run/docker.sock:/var/run/docker.sock
         - ./data/arcane:/app/data
-        - /opt/docker:/opt/docker
-      environment:
-        - ARCANE_ENCRYPTION_KEY=j6zvC14f3ozxPIDni3DJ93PWC7Of1W1i
-      cgroup: host
-      restart: unless-stopped
       networks:
         - core-network
 
